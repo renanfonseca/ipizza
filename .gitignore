@@ -1,0 +1,51 @@
+# Build e dependências (Maven / Gradle)
+target/
+build/
+out/
+.gradle/
+!gradle/wrapper/gradle-wrapper.jar
+!.mvn/wrapper/maven-wrapper.jar
+
+# Classes e pacotes compilados
+*.class
+*.jar
+*.war
+*.ear
+
+# Arquivos sensíveis e variáveis de ambiente
+.env
+.env.*
+!.env.example
+application-local.properties
+application-local.yml
+application-secret.properties
+application-secret.yml
+
+# Logs e arquivos temporários
+*.log
+*.tmp
+*.temp
+logs/
+
+# IntelliJ IDEA
+.idea/
+*.iws
+*.iml
+*.ipr
+
+# Eclipse / STS
+.apt_generated
+.classpath
+.factorypath
+.project
+.settings/
+.springBeans
+.sts4-cache/
+bin/
+
+# VS Code
+.vscode/
+
+# Sistema operacional
+.DS_Store
+Thumbs.db
