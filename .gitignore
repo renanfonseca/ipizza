@@ -5,6 +5,13 @@ out/
 .gradle/
 !gradle/wrapper/gradle-wrapper.jar
 !.mvn/wrapper/maven-wrapper.jar
+*.pem
+
+# Node / React (Frontend)
+node_modules/
+dist/
+.vite/
+
 
 # Classes e pacotes compilados
 *.class
@@ -49,3 +56,4 @@ bin/
 # Sistema operacional
 .DS_Store
 Thumbs.db
+.logs/

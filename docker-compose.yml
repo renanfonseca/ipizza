@@ -1,0 +1,60 @@
+services:
+  auth-db:
+    image: postgres:17-alpine
+    container_name: ipizza-auth-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ipizza_auth
+      POSTGRES_USER: ipizza_user
+      POSTGRES_PASSWORD: ipizza_dev_password
+    ports:
+      - "5433:5432"
+    volumes:
+      - auth_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ipizza_user -d ipizza_auth"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  menu-db:
+    image: postgres:17-alpine
+    container_name: ipizza-menu-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ipizza_menu
+      POSTGRES_USER: ipizza_user
+      POSTGRES_PASSWORD: ipizza_dev_password
+    ports:
+      - "5434:5432"
+    volumes:
+      - menu_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ipizza_user -d ipizza_menu"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  order-db:
+    image: postgres:17-alpine
+    container_name: ipizza-order-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ipizza_order
+      POSTGRES_USER: ipizza_user
+      POSTGRES_PASSWORD: ipizza_dev_password
+    ports:
+      - "5435:5432"
+    volumes:
+      - order_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ipizza_user -d ipizza_order"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+
+volumes:
+  auth_pgdata:
+  menu_pgdata:
+  order_pgdata:

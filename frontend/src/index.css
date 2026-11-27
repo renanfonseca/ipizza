@@ -1,0 +1,15 @@
+@import "tailwindcss";
+
+.list-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+    margin-left: 6px;
+}
+
+.btn-remove {
+    padding: 4px 8px;
+    cursor: pointer !important;
+}
+
